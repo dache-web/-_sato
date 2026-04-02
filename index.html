@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram運用代行 | SNS SUCCESS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+  :root {
+    --cream: #FAF7F4;
+    --blush: #E8D5C8;
+    --dusty-pink: #C9A99A;
+    --mauve: #A67B6E;
+    --warm-brown: #6B4C42;
+    --beige: #D4C4B5;
+    --light-beige: #EDE4DA;
+    --text-dark: #3A2E2A;
+    --text-mid: #7A6A64;
+    --text-light: #A89890;
+    --accent: #B88A7A;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(250,247,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,170,155,0.2);
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; letter-spacing: 0.15em;
+    color: var(--warm-brown);
+    font-style: italic;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 12px; letter-spacing: 0.12em; color: var(--text-mid);
+    text-decoration: none; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--warm-brown); }
+  .nav-cta {
+    background: var(--warm-brown); color: var(--white);
+    padding: 10px 24px; border: none; cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px; letter-spacing: 0.1em;
+    transition: background 0.3s; text-decoration: none;
+    display: inline-block;
+  }
+  .nav-cta:hover { background: var(--mauve); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -20%; right: -5%;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,154,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 64px 80px 80px;
+  }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 0.25em; color: var(--dusty-pink);
+    text-transform: uppercase; margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 32px; height: 1px; background: var(--dusty-pink);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 5vw, 68px);
+    font-weight: 300; line-height: 1.25;
+    color: var(--text-dark); margin-bottom: 16px;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--mauve);
+  }
+  .hero-sub {
+    font-size: 15px; line-height: 1.9; color: var(--text-mid);
+    margin-bottom: 48px; max-width: 420px;
+  }
+  .hero-btns { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    background: var(--warm-brown); color: var(--white);
+    padding: 16px 36px; border: none; cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px; letter-spacing: 0.08em;
+    transition: all 0.3s; text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--mauve); transform: translateY(-2px); }
+  .btn-secondary {
+    color: var(--text-mid); font-size: 13px; letter-spacing: 0.05em;
+    text-decoration: none; border-bottom: 1px solid var(--beige);
+    padding-bottom: 2px; transition: all 0.3s;
+  }
+  .btn-secondary:hover { color: var(--warm-brown); border-color: var(--dusty-pink); }
+
+  .hero-right {
+    display: flex; align-items: center; justify-content: center;
+    padding: 80px 80px 80px 40px; position: relative;
+  }
+  .phone-mockup {
+    width: 260px; height: 520px;
+    background: var(--text-dark);
+    border-radius: 36px;
+    padding: 12px;
+    box-shadow: 0 40px 80px rgba(107,76,66,0.25), 0 8px 24px rgba(107,76,66,0.12);
+    position: relative; z-index: 2;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .phone-inner {
+    width: 100%; height: 100%;
+    background: var(--cream);
+    border-radius: 28px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .phone-header {
+    background: var(--white); padding: 14px 16px 10px;
+    border-bottom: 1px solid var(--light-beige);
+  }
+  .insta-profile {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--dusty-pink), var(--mauve));
+    flex-shrink: 0;
+  }
+  .profile-info { flex: 1; }
+  .profile-name { font-size: 11px; font-weight: 500; color: var(--text-dark); }
+  .profile-handle { font-size: 9px; color: var(--text-light); }
+  .grid-label { font-size: 9px; color: var(--text-mid); padding: 8px 16px 4px; }
+  .insta-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    padding: 0 0 8px;
+  }
+  .grid-cell {
+    aspect-ratio: 1;
+    background: var(--beige);
+    position: relative; overflow: hidden;
+  }
+  .grid-cell::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,169,154,0.6), rgba(166,123,110,0.4));
+  }
+  .grid-cell:nth-child(2n) { background: var(--blush); }
+  .grid-cell:nth-child(3n) { background: var(--light-beige); }
+  .grid-cell:nth-child(1)::after { background: linear-gradient(135deg, rgba(166,123,110,0.5), rgba(107,76,66,0.3)); }
+  .grid-cell:nth-child(5)::after { background: linear-gradient(135deg, rgba(232,213,200,0.8), rgba(201,169,154,0.5)); }
+  .stats-row {
+    display: flex; gap: 8px; padding: 8px 16px;
+    background: var(--white); margin: 0 0 8px;
+  }
+  .stat-chip {
+    flex: 1; text-align: center;
+    background: var(--cream); border-radius: 8px; padding: 6px 4px;
+  }
+  .stat-chip .num { font-size: 13px; font-weight: 500; color: var(--warm-brown); }
+  .stat-chip .lbl { font-size: 7px; color: var(--text-light); }
+
+  .deco-circle {
+    position: absolute; top: 10%; right: 5%;
+    width: 200px; height: 200px; border-radius: 50%;
+    border: 1px solid rgba(201,169,154,0.3);
+    pointer-events: none;
+  }
+  .deco-circle2 {
+    position: absolute; bottom: 15%; left: 0%;
+    width: 140px; height: 140px; border-radius: 50%;
+    background: rgba(232,213,200,0.4);
+    pointer-events: none;
+  }
+
+  /* ─── NUMBERS ─── */
+  .numbers-strip {
+    background: var(--warm-brown);
+    padding: 48px 80px;
+    display: flex; justify-content: space-around; align-items: center;
+    gap: 24px;
+  }
+  .num-item { text-align: center; }
+  .num-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 300; color: var(--blush);
+    line-height: 1;
+  }
+  .num-label { font-size: 11px; letter-spacing: 0.1em; color: rgba(255,255,255,0.6); margin-top: 6px; }
+  .num-divider { width: 1px; height: 60px; background: rgba(255,255,255,0.15); }
+
+  /* ─── PROBLEM ─── */
+  .section { padding: 100px 80px; }
+  .section-tag {
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--dusty-pink); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-tag::before { content: ''; width: 24px; height: 1px; background: var(--dusty-pink); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px); font-weight: 300;
+    line-height: 1.3; margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--mauve); }
+
+  .problems-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    margin-top: 60px;
+  }
+  .problem-card {
+    background: var(--light-beige); padding: 40px 32px;
+    position: relative; overflow: hidden;
+    transition: all 0.4s;
+  }
+  .problem-card:hover { background: var(--blush); transform: translateY(-4px); }
+  .problem-card::before {
+    content: attr(data-num);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px; font-weight: 300;
+    color: rgba(201,169,154,0.2);
+    position: absolute; top: -10px; right: 16px; line-height: 1;
+  }
+  .problem-icon { font-size: 28px; margin-bottom: 20px; }
+  .problem-card h3 { font-size: 15px; font-weight: 500; margin-bottom: 12px; color: var(--text-dark); }
+  .problem-card p { font-size: 13px; line-height: 1.8; color: var(--text-mid); }
+
+  /* ─── SERVICE ─── */
+  .service-section { background: var(--white); }
+  .service-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+    margin-top: 60px; align-items: start;
+  }
+  .service-visual {
+    position: sticky; top: 120px;
+  }
+  .service-board {
+    background: var(--cream); border-radius: 20px; padding: 32px;
+    box-shadow: 0 20px 60px rgba(107,76,66,0.1);
+  }
+  .board-title { font-size: 12px; letter-spacing: 0.1em; color: var(--text-light); margin-bottom: 24px; }
+  .board-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 0; border-bottom: 1px solid var(--light-beige);
+  }
+  .board-item:last-child { border-bottom: none; }
+  .board-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--dusty-pink); flex-shrink: 0; }
+  .board-dot.done { background: var(--mauve); }
+  .board-dot.pending { background: var(--beige); }
+  .board-text { flex: 1; font-size: 13px; color: var(--text-mid); }
+  .board-badge {
+    font-size: 10px; padding: 3px 10px; border-radius: 20px;
+    background: var(--light-beige); color: var(--text-mid);
+  }
+  .board-badge.active { background: rgba(201,169,154,0.3); color: var(--mauve); }
+
+  .service-list { display: flex; flex-direction: column; gap: 24px; }
+  .service-item {
+    padding: 32px; background: var(--cream);
+    border-left: 3px solid var(--blush);
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .service-item:hover { border-color: var(--dusty-pink); background: var(--light-beige); }
+  .service-item h3 { font-size: 16px; font-weight: 500; margin-bottom: 10px; color: var(--text-dark); }
+  .service-item p { font-size: 13px; line-height: 1.8; color: var(--text-mid); }
+  .service-tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .stag {
+    font-size: 10px; padding: 4px 12px; background: var(--blush);
+    color: var(--warm-brown); letter-spacing: 0.05em;
+  }
+
+  /* ─── TEAM ─── */
+  .team-section { background: var(--light-beige); }
+  .team-intro {
+    max-width: 600px; font-size: 15px; line-height: 1.9;
+    color: var(--text-mid); margin-top: 24px;
+  }
+  .team-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+    margin-top: 56px;
+  }
+  .team-card {
+    background: var(--white); padding: 36px 28px;
+    transition: all 0.4s; position: relative; overflow: hidden;
+  }
+  .team-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(107,76,66,0.1); }
+  .team-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--dusty-pink), var(--mauve));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .team-card:hover::before { transform: scaleX(1); }
+  .team-icon {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blush), var(--dusty-pink));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 20px;
+  }
+  .team-role { font-size: 10px; letter-spacing: 0.15em; color: var(--dusty-pink); text-transform: uppercase; margin-bottom: 8px; }
+  .team-card h3 { font-size: 15px; font-weight: 500; margin-bottom: 12px; color: var(--text-dark); }
+  .team-card p { font-size: 12px; line-height: 1.8; color: var(--text-mid); }
+  .team-banner {
+    margin-top: 48px; background: var(--warm-brown);
+    padding: 40px 48px; display: flex; align-items: center;
+    justify-content: space-between; gap: 32px;
+  }
+  .team-banner-text h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 300; color: var(--blush); margin-bottom: 8px;
+  }
+  .team-banner-text p { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.7; }
+  .team-banner-stats { display: flex; gap: 40px; flex-shrink: 0; }
+  .tbstat { text-align: center; }
+  .tbstat .v {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; font-weight: 300; color: var(--blush); line-height: 1;
+  }
+  .tbstat .l { font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; margin-top: 4px; }
+
+  /* ─── FLOW ─── */
+  .flow-section { background: var(--cream); }
+  .flow-steps {
+    display: flex; flex-direction: column; gap: 0;
+    margin-top: 60px; max-width: 720px; margin-left: auto; margin-right: auto;
+    position: relative;
+  }
+  .flow-steps::before {
+    content: '';
+    position: absolute; left: 28px; top: 28px; bottom: 28px;
+    width: 1px; background: var(--beige);
+  }
+  .flow-step {
+    display: flex; gap: 32px; padding: 32px 0;
+    position: relative;
+  }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--white); border: 1px solid var(--beige);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--mauve);
+    position: relative; z-index: 1;
+  }
+  .step-content { padding-top: 12px; }
+  .step-content h3 { font-size: 16px; font-weight: 500; margin-bottom: 8px; }
+  .step-content p { font-size: 13px; line-height: 1.8; color: var(--text-mid); }
+
+  /* ─── FAQ ─── */
+  .faq-section { background: var(--white); }
+  .faq-list { max-width: 720px; margin: 60px auto 0; }
+  .faq-item { border-bottom: 1px solid var(--light-beige); }
+  .faq-q {
+    width: 100%; text-align: left; background: none; border: none;
+    padding: 24px 0; display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Noto Sans JP', sans-serif; font-size: 15px; font-weight: 400;
+    color: var(--text-dark); cursor: pointer; gap: 20px;
+  }
+  .faq-q .arrow {
+    width: 20px; height: 20px; flex-shrink: 0;
+    border: 1px solid var(--beige); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: var(--dusty-pink);
+    transition: transform 0.3s;
+  }
+  .faq-item.open .arrow { transform: rotate(45deg); }
+  .faq-a {
+    font-size: 13px; line-height: 1.9; color: var(--text-mid);
+    max-height: 0; overflow: hidden; transition: all 0.4s; padding-bottom: 0;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding-bottom: 24px; }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--warm-brown) 0%, var(--mauve) 100%);
+    padding: 120px 80px; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; top: -100px; left: -100px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .cta-section::after {
+    content: '';
+    position: absolute; bottom: -80px; right: -80px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .cta-eyebrow { font-size: 11px; letter-spacing: 0.25em; color: rgba(255,255,255,0.5); margin-bottom: 24px; }
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 64px); font-weight: 300;
+    color: var(--white); margin-bottom: 16px; line-height: 1.3;
+  }
+  .cta-title em { font-style: italic; color: var(--blush); }
+  .cta-sub { font-size: 14px; color: rgba(255,255,255,0.65); margin-bottom: 48px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.8; }
+  .cta-btn {
+    display: inline-block;
+    background: var(--white); color: var(--warm-brown);
+    padding: 20px 56px; font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px; letter-spacing: 0.1em; text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+  .cta-btn:hover { background: var(--blush); transform: translateY(-3px); box-shadow: 0 20px 48px rgba(0,0,0,0.2); }
+  .cta-note { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 16px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--text-dark); padding: 48px 80px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--blush); font-style: italic; }
+  .footer-copy { font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.05em; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 11px; color: rgba(255,255,255,0.4); text-decoration: none; letter-spacing: 0.05em; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--blush); }
+
+  /* ─── SCROLL ANIM ─── */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.16,1,0.3,1); }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 60px 24px 40px; }
+    .hero-right { display: none; }
+    .numbers-strip { flex-wrap: wrap; padding: 40px 24px; gap: 32px; }
+    .num-divider { display: none; }
+    .section { padding: 72px 24px; }
+    .problems-grid { grid-template-columns: 1fr; gap: 2px; }
+    .service-grid { grid-template-columns: 1fr; }
+    .service-visual { display: none; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .team-banner { flex-direction: column; }
+    .cta-section { padding: 80px 24px; }
+    footer { flex-direction: column; gap: 24px; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">SNS SUCCESS</div>
+  <ul class="nav-links">
+    <li><a href="#service">サービス</a></li>
+    <li><a href="#team">チーム</a></li>
+    <li><a href="#flow">流れ</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a class="nav-cta" href="#" onclick="sendConsult();return false;">無料相談する</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Instagram運用代行</p>
+    <h1 class="hero-title">
+      お店のInstagram、<br>
+      <em>プロに任せて</em><br>
+      集客に変える。
+    </h1>
+    <p class="hero-sub">
+      投稿ネタが思いつかない、更新が続かない、フォロワーが増えない——
+      そのお悩み、丸ごとお任せください。
+      AIと戦略を組み合わせた運用で、あなたのビジネスを成長させます。
+    </p>
+    <div class="hero-btns">
+      <a href="#" onclick="sendConsult();return false;" class="btn-primary">無料相談・お問い合わせ</a>
+      <a href="#service" class="btn-secondary">サービスを見る →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="deco-circle"></div>
+    <div class="deco-circle2"></div>
+    <div class="phone-mockup">
+      <div class="phone-inner">
+        <div class="phone-header">
+          <div class="insta-profile">
+            <div class="avatar"></div>
+            <div class="profile-info">
+              <div class="profile-name">your_shop_tokyo</div>
+              <div class="profile-handle">フォロワー 8,240</div>
+            </div>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-chip"><div class="num">+340%</div><div class="lbl">リーチ</div></div>
+          <div class="stat-chip"><div class="num">8.2K</div><div class="lbl">フォロワー</div></div>
+          <div class="stat-chip"><div class="num">4.7%</div><div class="lbl">エンゲージ</div></div>
+        </div>
+        <div class="grid-label">最近の投稿</div>
+        <div class="insta-grid">
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<div class="numbers-strip">
+  <div class="num-item">
+    <div class="num-val">50<span style="font-size:24px">+</span></div>
+    <div class="num-label">支援実績</div>
+  </div>
+  <div class="num-divider"></div>
+  <div class="num-item">
+    <div class="num-val">3.2<span style="font-size:24px">x</span></div>
+    <div class="num-label">平均フォロワー増加率</div>
+  </div>
+  <div class="num-divider"></div>
+  <div class="num-item">
+    <div class="num-val">98<span style="font-size:24px">%</span></div>
+    <div class="num-label">継続率</div>
+  </div>
+  <div class="num-divider"></div>
+  <div class="num-item">
+    <div class="num-val">14<span style="font-size:24px">日</span></div>
+    <div class="num-label">最短開始日数</div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="section" id="problem">
+  <p class="section-tag">こんなお悩みはありませんか</p>
+  <h2 class="section-title">
+    Instagram、<em>やるべきとわかって</em>いても<br>
+    続かない理由があります。
+  </h2>
+  <div class="problems-grid">
+    <div class="problem-card fade-up" data-num="01">
+      <div class="problem-icon">📸</div>
+      <h3>何を投稿すればいいかわからない</h3>
+      <p>毎日ネタを考えて撮影・編集・文章まで書くのは、本業の傍らでは難しい。結果、更新が滞りがちに。</p>
+    </div>
+    <div class="problem-card fade-up" data-num="02">
+      <div class="problem-icon">📊</div>
+      <h3>頑張っても数字が伸びない</h3>
+      <p>投稿しているのにフォロワーが増えない。エンゲージメントが低い。アルゴリズムが読めない。</p>
+    </div>
+    <div class="problem-card fade-up" data-num="03">
+      <div class="problem-icon">⏰</div>
+      <h3>時間と手間がかかりすぎる</h3>
+      <p>Instagram運用に時間を取られて、本来の仕事に集中できない。コスパが見えにくい。</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section class="section service-section" id="service">
+  <p class="section-tag">サービス内容</p>
+  <h2 class="section-title">
+    戦略から投稿まで、<br>
+    <em>すべてワンストップ</em>で対応します。
+  </h2>
+  <div class="service-grid">
+    <div class="service-visual">
+      <div class="service-board">
+        <div class="board-title">TODAY'S SCHEDULE</div>
+        <div class="board-item">
+          <div class="board-dot done"></div>
+          <div class="board-text">月次戦略MTG・方針確認</div>
+          <div class="board-badge active">完了</div>
+        </div>
+        <div class="board-item">
+          <div class="board-dot done"></div>
+          <div class="board-text">リール用素材ディレクション</div>
+          <div class="board-badge active">完了</div>
+        </div>
+        <div class="board-item">
+          <div class="board-dot"></div>
+          <div class="board-text">今週分の投稿スケジュール設定</div>
+          <div class="board-badge active">進行中</div>
+        </div>
+        <div class="board-item">
+          <div class="board-dot pending"></div>
+          <div class="board-text">コメント・DM対応</div>
+          <div class="board-badge">予定</div>
+        </div>
+        <div class="board-item">
+          <div class="board-dot pending"></div>
+          <div class="board-text">月次レポート作成・提出</div>
+          <div class="board-badge">予定</div>
+        </div>
+      </div>
+    </div>
+    <div class="service-list">
+      <div class="service-item fade-up">
+        <h3>📋 アカウント戦略設計</h3>
+        <p>ターゲット・競合調査から始め、あなたのお店に合ったブランドポジションと投稿方針を策定します。</p>
+        <div class="service-tag-list">
+          <span class="stag">競合分析</span><span class="stag">ペルソナ設計</span><span class="stag">KPI設定</span>
+        </div>
+      </div>
+      <div class="service-item fade-up">
+        <h3>✏️ コンテンツ企画・制作</h3>
+        <p>月間投稿カレンダーの作成から、フィード・リール・ストーリーズすべての制作・投稿まで担当します。</p>
+        <div class="service-tag-list">
+          <span class="stag">画像制作</span><span class="stag">リール編集</span><span class="stag">コピーライティング</span>
+        </div>
+      </div>
+      <div class="service-item fade-up">
+        <h3>💬 コミュニティ管理</h3>
+        <p>コメント・DM・メンションへの返信対応で、フォロワーとの関係を継続的に育てます。</p>
+        <div class="service-tag-list">
+          <span class="stag">コメント返信</span><span class="stag">DM対応</span><span class="stag">UGC活用</span>
+        </div>
+      </div>
+      <div class="service-item fade-up">
+        <h3>📈 分析・改善レポート</h3>
+        <p>月次で数値レポートを提出。リーチ・保存数・流入経路など、成果を可視化して次の施策に活かします。</p>
+        <div class="service-tag-list">
+          <span class="stag">月次レポート</span><span class="stag">A/Bテスト</span><span class="stag">改善提案</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section team-section" id="team">
+  <p class="section-tag">チーム体制</p>
+  <h2 class="section-title">
+    専門家チームが、<br>
+    <em>あなたのお店を一緒に</em>育てます。
+  </h2>
+  <p class="team-intro">担当者ひとりではなく、戦略・デザイン・ライティング・分析の専門家がチームを組んで伴走します。属人化せず、常に最高品質のアウトプットをお届けします。</p>
+  <div class="team-grid">
+    <div class="team-card fade-up">
+      <div class="team-icon">🎯</div>
+      <p class="team-role">SNS Strategist</p>
+      <h3>戦略担当</h3>
+      <p>ターゲット分析・KPI設計・月次方針の決定。アカウント全体の成長戦略をリードします。</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-icon">✏️</div>
+      <p class="team-role">Content Creator</p>
+      <h3>コンテンツ担当</h3>
+      <p>投稿テキスト・ハッシュタグ・キャプションをすべて制作。ブランドの声を届けます。</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-icon">🎨</div>
+      <p class="team-role">Visual Designer</p>
+      <h3>デザイン担当</h3>
+      <p>フィード・リール・ストーリーズのビジュアルをトータルデザイン。世界観を統一します。</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-icon">📊</div>
+      <p class="team-role">Data Analyst</p>
+      <h3>分析担当</h3>
+      <p>エンゲージメント・リーチ・保存率などを毎月分析し、改善施策をチームに共有します。</p>
+    </div>
+  </div>
+  <div class="team-banner">
+    <div class="team-banner-text">
+      <h3>チームで動くから、結果が出る。</h3>
+      <p>「担当者が変わって品質が下がった」「ひとりで抱え込んでいて対応が遅い」——そんな悩みをチーム体制で解決します。</p>
+    </div>
+    <div class="team-banner-stats">
+      <div class="tbstat"><div class="v">4<span style="font-size:20px">名</span></div><div class="l">専任チーム編成</div></div>
+      <div class="tbstat"><div class="v">98<span style="font-size:20px">%</span></div><div class="l">継続率</div></div>
+      <div class="tbstat"><div class="v">50<span style="font-size:20px">+</span></div><div class="l">支援実績</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="section flow-section" id="flow">
+  <p class="section-tag">ご利用の流れ</p>
+  <h2 class="section-title" style="text-align:center">
+    丁寧な準備で、<em>約1ヶ月後</em>に本運用スタート
+  </h2>
+  <div class="flow-steps">
+    <div class="flow-step fade-up">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>無料相談・ヒアリング</h3>
+        <p>お店の課題・目標・現状のアカウント状況をお伺いします。ZoomまたはLINEにてお気軽にどうぞ。所要30分程度。</p>
+      </div>
+    </div>
+    <div class="flow-step fade-up">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>戦略プランのご提案・ご契約</h3>
+        <p>ヒアリング内容をもとに、チーム内でプランを策定。最適な運用方針をご提案し、ご納得いただいた上でご契約いただきます。</p>
+      </div>
+    </div>
+    <div class="flow-step fade-up">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>準備期間（約1ヶ月）</h3>
+        <p>チーム全員でアカウント設計・競合調査・投稿テンプレート制作・プロフィール最適化・初回コンテンツの制作準備を進めます。丁寧に土台を作ることで、運用開始後の成果が変わります。</p>
+      </div>
+    </div>
+    <div class="flow-step fade-up">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>本運用スタート・定期レポート</h3>
+        <p>チームで計画した投稿スケジュールに沿って運用を開始。月次レポートでPDCAを回しながら継続的に成長させていきます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section" id="faq">
+  <p class="section-tag">よくあるご質問</p>
+  <h2 class="section-title" style="text-align:center">
+    FAQ
+  </h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>Instagramのアカウントがなくても依頼できますか？</span>
+        <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">はい、アカウント開設から一緒にサポートします。準備期間を含め、約1ヶ月で運用スタートできます。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>写真・動画の素材は自分たちで用意する必要がありますか？</span>
+        <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">素材のご提供をお願いするケースが多いですが、プランによってはディレクション込みで素材制作もご対応します。撮影ディレクション（遠隔指示）も可能です。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>最低契約期間はありますか？</span>
+        <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">3ヶ月からのご契約をお願いしています。Instagramは効果が出るまでに一定の期間が必要なため、最低3ヶ月で運用サイクルを確立します。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span>どのような業種・業態でも対応可能ですか？</span>
+        <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">飲食、美容、アパレル、雑貨、整骨院など幅広い業種に対応しています。まずはご相談ください。</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <p class="cta-eyebrow">FREE CONSULTATION</p>
+  <h2 class="cta-title">
+    まずは<em>無料相談</em>から、<br>
+    チームと一緒に考えましょう。
+  </h2>
+  <p class="cta-sub">
+    戦略・デザイン・分析の専門家チームが、あなたのお店に合った運用プランをご提案します。<br>
+    まずはお気軽にご相談ください。1営業日以内にご連絡いたします。
+  </p>
+  <a href="#" onclick="sendConsult();return false;" class="cta-btn">無料相談する</a>
+  <p class="cta-note">ボタンを押すとLINEに「インスタを問い合わせたい」とメッセージが送信されます。</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SNS SUCCESS</div>
+  <div class="footer-links">
+    <a href="#">プライバシーポリシー</a>
+    <a href="#">特定商取引法</a>
+    <a href="#">お問い合わせ</a>
+  </div>
+  <div class="footer-copy">© 2025 SNS SUCCESS. All rights reserved.</div>
+</footer>
+
+<script>
+  // ── LIFF 設定 ──────────────────────────────────────────
+  // ★ 自分のLIFF IDに差し替えてください
+  const LIFF_ID = 'YOUR_LIFF_ID';
+
+  liff.init({ liffId: LIFF_ID }).catch(err => console.warn('LIFF init error:', err));
+
+  async function sendConsult() {
+    try {
+      if (!liff.isInClient()) {
+        // LINE外ブラウザの場合は友達追加URLへ
+        window.open('https://lin.ee/neKxTvx', '_blank');
+        return;
+      }
+      await liff.sendMessages([
+        { type: 'text', text: 'インスタを問い合わせたい' }
+      ]);
+      // 送信後はトークを閉じる
+      liff.closeWindow();
+    } catch (e) {
+      console.error('sendMessages error:', e);
+      alert('メッセージ送信に失敗しました。LINEアプリから直接お問い合わせください。');
+    }
+  }
+
+  // ── FAQ toggle ──────────────────────────────────────────
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ── Scroll fade-up ──────────────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
